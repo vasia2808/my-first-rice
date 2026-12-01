@@ -13,6 +13,6 @@ sleep 0.3
 action=$(notify-send -i "$file_path" --action='default=xxx' "Screenshot captured" "$file_name")
 
 if [ "$action" = "default" ]; then
-    qimgv "$file_path"
+    xdg-open "$file_path"
 fi
 
