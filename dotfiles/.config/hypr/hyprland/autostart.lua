@@ -1,0 +1,11 @@
+hl.on("hyprland.start", function() 
+  hl.exec_cmd("dbus-update-activation-environment --systemd XDG_SESSION_TYPE XDG_CURRENT_DESKTOP XDG_SESSION_DESKTOP")
+  hl.exec_cmd("$HOME/.config/hypr/hyprland/scripts/spice-resize.sh")
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("hypridle")
+  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+  hl.exec_cmd("wl-clip-persist --clipboard regular")
+  hl.exec_cmd("playerctld daemon")
+end)
+
