@@ -1,6 +1,6 @@
 @define-color background alpha(#191319, 0.92);
 @define-color foreground #c9c9c9;
-@define-color tooltip alpha(#221b21, 0.92);
+@define-color tooltip alpha(#251e24, 0.92);
 @define-color hover alpha(#352e34, 0.8);
 @define-color empty-workspace alpha(@foreground, 0.55);
 
