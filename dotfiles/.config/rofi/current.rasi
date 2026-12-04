@@ -37,6 +37,7 @@ element {
     spacing: 7px ;
     border:  0;
     border-radius: 3px;
+    cursor: default;
 }
 element normal.normal {
     background-color: var(normal-background);
