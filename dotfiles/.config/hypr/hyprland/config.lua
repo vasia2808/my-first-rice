@@ -30,6 +30,8 @@ hl.config({
   },
 
   input = {
+    float_switch_override_focus = 0,
+
     kb_layout = "us,ru,ua",
     kb_options = "grp:shifts_toggle",
 

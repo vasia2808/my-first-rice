@@ -147,6 +147,7 @@ configuration {
 	me-accept-entry: "MousePrimary";
 /*	me-accept-custom: "Control+MouseDPrimary";*/
     wayland-layer: "top";
+    case-smart: true;
   timeout {
     action: "kb-cancel";
     delay:  0;
