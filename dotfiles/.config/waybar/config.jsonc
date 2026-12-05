@@ -49,8 +49,8 @@
         "on-scroll-down": "playerctl -p playerctld previous",
         "on-click-forward": "playerctl -p playerctld next",
         "on-click-backward": "playerctl -p playerctld previous",
-        "on-click-middle": "pkill rmpc || alacritty -e rmpc",
-        "on-click-right": "",
+        "on-click-middle": "",
+        "on-click-right": "pkill rmpc || alacritty -e rmpc",
         "tooltip-format": "{dynamic}",
         "dynamic-order": ["artist", "album"],
         "cursor": "default"
