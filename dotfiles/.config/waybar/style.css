@@ -1,69 +1,83 @@
+@define-color background alpha(#191319, 0.92);
+@define-color foreground #c9c9c9;
+@define-color tooltip alpha(#251e24, 0.92);
+@define-color hover alpha(#352e34, 0.8);
+@define-color empty-workspace alpha(@foreground, 0.55);
+
 * {
     font-family: "JetBrainsMono Nerd Font Propo";
     font-size: 15px;
 }
 
 window#waybar {
-    background-color: rgba(25, 19, 25, 0.92);
-    color: #c9c9c9;
+    background-color: @background;
+    color: @foreground;
 }
 
-window#waybar > box {
+window#waybar > box,
+.module {
     padding-left: 9px;
     padding-right: 9px;
 }
 
 tooltip {
-    background-color: rgba(25, 19, 25, 0.92);
+    background-color: @tooltip;
     border-radius: 3px;
     border: none;
 }
 
 tooltip label {
-    color: #c9c9c9;
+    color: @foreground;
 }
 
-.module {
-    margin-left: 9px;
-    margin-right: 9px;
+.module:not(#workspaces):not(#tray):hover,
+box:hover > .module,
+#tray widget:hover {
+    background-color: @hover;
+    border-radius: 3px;
+}
+
+#workspaces {
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 #workspaces button {
     color: inherit;
-    border-radius: 0px;
+    border-radius: 50%;
     border: none;
-    padding: 0px;
-    margin-right: 8px;
-}
-
-#workspaces button:last-child {
-    margin-right: 0px;
+    margin-top: 3px;
+    margin-bottom: 3px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: 4px;
+    padding-right: 4px;
 }
 
 #workspaces button:hover {
     background: inherit;
     text-shadow: inherit;
     box-shadow: none;
+    background-color: @hover;
 }
 
 #workspaces button.empty {
-    opacity: 0.55;
+    color: @empty-workspace;
 }
 
 #workspaces button label {
     font-size: 14px;
 }
 
-#clock {
-    margin-right: 13px;
+#tray,
+#power {
+    padding-left: 4px;
+    padding-right: 4px;
 }
 
-#custom-power {
-    margin-left: 5px;
-}
-
-#custom-lock, #custom-suspend, #custom-reboot {
-    margin-left: 5px;
-    margin-right: 5px;
+#tray widget>image,
+#power .module {
+    padding-left: 5px;
+    padding-right: 5px;
 }
 

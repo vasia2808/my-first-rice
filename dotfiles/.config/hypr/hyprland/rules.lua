@@ -58,3 +58,11 @@ hl.layer_rule({
   above_lock = 1
 })
 
+clipboardRule = hl.layer_rule({
+  match = { namespace = [[^rofi$]] },
+  animation = "popin 87%",
+  dim_around = false
+})
+
+clipboardRule:set_enabled(false)
+

@@ -1,0 +1,24 @@
+@import "config.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    width: 430;
+    location: west north;
+}
+
+listview {
+    lines: 10;
+    require-input: false;
+}
+
+inputbar {
+    children: [ "entry" ];
+}
+
+entry {
+    placeholder: "<i>Search...</i>";
+}
+

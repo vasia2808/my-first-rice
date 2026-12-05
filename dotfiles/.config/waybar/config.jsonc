@@ -20,7 +20,8 @@
     "custom/rofi": {
         "format": "<span color='#d1524d'></span>",
         "on-click": "pkill -x rofi || rofi -show drun -config \"$XDG_CONFIG_HOME/rofi/waybar.rasi\"",
-        "tooltip": false
+        "tooltip": false,
+        "cursor": "default"
     },
     "hyprland/workspaces": {
         "format": "{icon}",
@@ -47,13 +48,13 @@
         "on-scroll-down": "playerctl -p playerctld previous",
         "on-click-forward": "playerctl -p playerctld next",
         "on-click-backward": "playerctl -p playerctld previous",
-        "on-click-middle": "pkill rmpc || alacritty -e rmpc",
+        "on-click-middle": "",
         "on-click-right": "",
         "tooltip-format": "{dynamic}",
-        "dynamic-order": ["artist", "album"]
+        "dynamic-order": ["artist", "album"],
+        "cursor": "default"
     },
     "tray": {
-        "spacing": 10,
         "orders": {
         }
     },
@@ -62,7 +63,8 @@
         "interval": 2,
         "return-type": "json",
         "exec": "bash \"$XDG_CONFIG_HOME/waybar/scripts/warp_status.sh\"",
-        "on-click": "bash \"$XDG_CONFIG_HOME/waybar/scripts/warp_toggle.sh\""
+        "on-click": "bash \"$XDG_CONFIG_HOME/waybar/scripts/warp_toggle.sh\"",
+        "cursor": "default"
     },
     "wireplumber": {
         "format": "<span color='#d1524d'></span> {volume}%",
@@ -72,7 +74,8 @@
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
         "on-click-forward": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
-        "on-click-backward": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" previous"
+        "on-click-backward": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" previous",
+        "cursor": "default"
 
     },
     "network": {
@@ -89,7 +92,8 @@
         "on-scroll-up": "hyprctl switchxkblayout current next",
         "on-scroll-down": "hyprctl switchxkblayout current prev",
         "on-click-forward": "hyprctl switchxkblayout current next",
-        "on-click-backward": "hyprctl switchxkblayout current prev"
+        "on-click-backward": "hyprctl switchxkblayout current prev",
+        "cursor": "default"
     },
     "clock": {
         "format": "<span color='#d1524d'>󰥔</span> {:%H:%M}",
@@ -107,7 +111,8 @@
             "on-scroll-down": "shift_down",
             "on-click-forward": "shift_up",
             "on-click-backward": "shift_down"
-        }
+        },
+        "cursor": "default"
     },
     "group/power": {
         "orientation": "inherit",
@@ -125,17 +130,20 @@
     "custom/power": {
         "format": "<span color='#d1524d'></span>",
         "tooltip": false,
-        "on-click": "shutdown now"
+        "on-click": "shutdown now",
+        "cursor": "default"
     },
     "custom/lock": {
         "format": "<span color='#d1524d'>󰍁</span>",
         "tooltip": false,
-        "on-click": "hyprlock"
+        "on-click": "hyprlock",
+        "cursor": "default"
     },
     "custom/reboot": {
         "format": "<span color='#d1524d'></span>",
         "tooltip": false,
-        "on-click": "reboot"
+        "on-click": "reboot",
+        "cursor": "default"
     }
 }
 

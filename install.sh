@@ -20,6 +20,7 @@ packages=(
     hyprland
     hyprlock
     hyprpaper
+    jq
     mako
     neovim
     noto-fonts
@@ -43,6 +44,7 @@ packages=(
     waybar
     wl-clip-persist
     wl-clipboard
+    wtype
     xdg-desktop-portal-hyprland
     zsh
 )
