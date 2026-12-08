@@ -1,17 +1,5 @@
 #!/usr/bin/env bash
 
-clamp() {
-    local value=$1
-    local min=$2
-    local max=$3
-
-    (( max < min )) && max=$min
-    (( value < min )) && value=$min
-    (( value > max )) && value=$max
-
-    printf '%s' "$value"
-}
-
 ROFI_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/clipboard.rasi"
 TEMP_CONFIG="${XDG_CACHE_HOME:-$HOME/.cache}/clipboard.rasi"
 
@@ -35,8 +23,20 @@ MAX_Y=$((SCREEN_HEIGHT - (HEIGHT + BAR_HEIGHT + SCREEN_PADDINGS)))
 
 read -r cx cy < <(hyprctl -j cursorpos | jq -r '"\(.x) \(.y)"')
 
-x=$(clamp "$((cx + CURSOR_MARGINS))" "$MIN_X" "$MAX_X")
-y=$(clamp "$((cy - BAR_HEIGHT + CURSOR_MARGINS))" "$MIN_Y" "$MAX_Y")
+x=$((cx + CURSOR_MARGINS))
+y=$((cy - BAR_HEIGHT + CURSOR_MARGINS))
+
+if ((x < MIN_X)); then
+    x=$MIN_X
+elif ((x > MAX_X)); then
+    x=$((cx - (WIDTH + CURSOR_MARGINS)))
+fi
+
+if ((y < MIN_Y)); then
+    y=$MIN_Y
+elif ((y > MAX_Y)); then
+    y=$((cy - (BAR_HEIGHT + HEIGHT + CURSOR_MARGINS)))
+fi
 
 echo -e "@import \"$ROFI_CONFIG\"\nwindow { x-offset: ${x}px; y-offset: ${y}px; }" > "$TEMP_CONFIG"
 
