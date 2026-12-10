@@ -25,6 +25,11 @@
         song_style: (fg: "red"),
         dir_style: (fg: "red"),
         playlist_style: (fg: "red"),
+        marker_style: (fg: "red"),
+        song_current_style: (fg: "#191319"),
+        dir_current_style: (fg: "#191319"),
+        playlist_current_style: (fg: "#191319"),
+        marker_current_style: (fg: "#191319"),
     ),
     level_styles: (
         info: (fg: "gray", bg: "#191319"),
@@ -51,15 +56,16 @@
         inactive_style: (),
     ),
     lyrics: (
-        timestamp: false
+        timestamp: false,
     ),
     browser_song_format: [
         (
-            kind: Group([
+            kind: Property(Title),
+            default: (kind: Group([
                 (kind: Property(Filename)),
                 (kind: Text(".")),
                 (kind: Property(FileExtension)),
-            ]), default: (kind: Property(Title)),
+            ])),
         ),
     ],
     song_table_format: [
@@ -139,7 +145,7 @@
                             ),
                         ),
                     ],
-                    borders: "BOTTOM"
+                    borders: "BOTTOM",
                 ),
             ),
             (
@@ -153,13 +159,13 @@
             content: [
                 (kind: Property(Song(Title)), style: (fg: "red", modifiers: "Bold"),
                     default: (kind: Text("No Song"), style: (modifiers: "Bold"))),
-            ], align: Left, scroll_speed: 1
+            ], align: Left, scroll_speed: 1,
         )),
         "volume": Split(
             direction: Horizontal,
             panes: [
                 (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
-                (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (filled: "─", thumb: "●", track: "─"), filled_style: (fg: "red"), thumb_style: (fg: "red"), track_style: (fg: "#605760"))))),
+                (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (start: None, filled: "─", thumb: "●", track: "─", end: None), filled_style: (fg: "red"), thumb_style: (fg: "red"), track_style: (fg: "#605760"))))),
                 (size: "4", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "gray"))], align: Right))),
                 (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "gray"))]))),
             ],
@@ -167,7 +173,7 @@
         "album": Pane(Property(
             content: [
                 (kind: Property(Song(Album)), default: (kind: Text("Unknown Album"))),
-            ], align: Left, scroll_speed: 1
+            ], align: Left, scroll_speed: 1,
         )),
         "states": Split(
             direction: Horizontal,
@@ -212,7 +218,7 @@
                             oneshot_style: (fg: "yellow", modifiers: "Bold"),
                         )))),
                         ],
-                        align: Right
+                        align: Right,
                     )),
                 ),
             ],
