@@ -14,7 +14,7 @@
     preview_metadata_group_style: (fg: "red", modifiers: "Bold"),
     highlighted_item_style: (fg: "red", modifiers: "Bold"),
     current_item_style: (fg: "#191319", bg: "red", modifiers: "Bold"),
-    borders_style: (fg: "#888888"),
+    borders_style: (fg: "#888288"),
     highlight_border_style: (fg: "gray"),
     symbols: (
         song: "",
@@ -32,7 +32,7 @@
         marker_current_style: (fg: "#191319"),
     ),
     level_styles: (
-        info: (fg: "gray", bg: "#191319"),
+        info: (bg: "#191319"),
         warn: (fg: "yellow", bg: "#191319"),
         error: (fg: "red", bg: "#191319"),
         debug: (fg: "light_green", bg: "#191319"),
@@ -47,9 +47,9 @@
     ),
     scrollbar: (
         symbols: ["│", "█", "▲", "▼"],
-        track_style: (fg: "#888888"),
-        ends_style: (fg: "#a8a8a8"),
-        thumb_style: (fg: "#a8a8a8"),
+        track_style: (fg: "#888288"),
+        ends_style: (fg: "#a8a2a8"),
+        thumb_style: (fg: "#a8a2a8"),
     ),
     tab_bar: (
         active_style: (fg: "#191319", bg: "red", modifiers: "Bold"),
@@ -166,8 +166,8 @@
             panes: [
                 (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
                 (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (start: None, filled: "─", thumb: "●", track: "─", end: None), filled_style: (fg: "red"), thumb_style: (fg: "red"), track_style: (fg: "#605760"))))),
-                (size: "4", pane: Pane(Property(content: [(kind: Property(Status(Volume)), style: (fg: "gray"))], align: Right))),
-                (size: "2", pane: Pane(Property(content: [(kind: Text("%"), style: (fg: "gray"))]))),
+                (size: "4", pane: Pane(Property(content: [(kind: Property(Status(Volume)))], align: Right))),
+                (size: "2", pane: Pane(Property(content: [(kind: Text("%"))]))),
             ],
         ),
         "album": Pane(Property(
@@ -184,7 +184,7 @@
                 ),
                 (
                     size: "100%",
-                    pane: Pane(Property(content: [(kind: Property(Status(InputBuffer())), style: (fg: "gray"))])),
+                    pane: Pane(Property(content: [(kind: Property(Status(InputBuffer())))])),
                 ),
                 (
                     size: "8",
@@ -193,20 +193,20 @@
                             on_label: " ",
                             off_label: " ",
                             on_style: (fg: "red", modifiers: "Bold"),
-                            off_style: (fg: "gray", modifiers: "Dim"),
+                            off_style: (modifiers: "Dim"),
                         )))),
                         (kind: Property(Status(RandomV2(
                             on_label: " ",
                             off_label: " ",
                             on_style: (fg: "red", modifiers: "Bold"),
-                            off_style: (fg: "gray", modifiers: "Dim"),
+                            off_style: (modifiers: "Dim"),
                         )))),
                         (kind: Property(Status(ConsumeV2(
                             on_label: " ",
                             off_label: " ",
                             oneshot_label: " ",
                             on_style: (fg: "red", modifiers: "Bold"),
-                            off_style: (fg: "gray", modifiers: "Dim"),
+                            off_style: (modifiers: "Dim"),
                             oneshot_style: (fg: "yellow"),
                         )))),
                         (kind: Property(Status(SingleV2(
@@ -214,7 +214,7 @@
                             off_label: " ",
                             oneshot_label: " ",
                             on_style: (fg: "red", modifiers: "Bold"),
-                            off_style: (fg: "gray", modifiers: "Dim"),
+                            off_style: (modifiers: "Dim"),
                             oneshot_style: (fg: "yellow", modifiers: "Bold"),
                         )))),
                         ],
@@ -253,7 +253,7 @@
                     pane: Pane(Property(
                         content: [
                             (kind: Property(Status(Elapsed))),
-                            (kind: Text(" / "), style: (fg: "#a8a8a8")),
+                            (kind: Text(" / "), style: (fg: "#a8a2a8")),
                             (kind: Property(Status(Duration))),
                         ], align: Right,
                     )),

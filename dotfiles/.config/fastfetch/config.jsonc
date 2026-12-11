@@ -41,12 +41,12 @@
     {
       "type": "memory",
       "key": "",
-      "format": "{used} {##a8a8a8}/{#} {total}"
+      "format": "{used} {##a8a2a8}/{#} {total}"
     },
     {
       "type": "disk",
       "key": "",
-      "format": "{size-used} {##a8a8a8}/{#} {size-total}"
+      "format": "{size-used} {##a8a2a8}/{#} {size-total}"
     }
   ]
 }
