@@ -21,6 +21,7 @@ hl.window_rule({
   size = { 614, 500 },
   move = { "monitor_w - (window_w + 6)", 36 },
   animation = "slide top",
+  pin = true,
   dim_around = true
 })
 

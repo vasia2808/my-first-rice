@@ -40,6 +40,10 @@ hl.config({
     }
   },
 
+  misc = {
+    initial_workspace_tracking = 0
+  },
+
   cursor = {
     hotspot_padding = 0
   },

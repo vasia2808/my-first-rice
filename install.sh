@@ -68,7 +68,15 @@ for source in "$RICE_CONFIG_DIR"/*
 
 for file in .zsh .zprofile .zshenv .zshrc
     do
-        ln -sfn "$RICE_DIR/dotfiles/$file" "$HOME/$file"
+        source="$RICE_DIR/dotfiles/$file"
+        target="$HOME/$file"
+        backup="$target.bak"
+        
+        if [ -e "$target" ] && [ ! -e "$backup" ]; then
+            mv "$target" "$backup"
+        fi
+
+        ln -sfn "$source" "$target"
     done
 
 chsh -s /usr/bin/zsh

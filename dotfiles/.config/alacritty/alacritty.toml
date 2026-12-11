@@ -7,7 +7,7 @@ normal = { family = "JetBrainsMono Nerd Font" }
 size = 11
 
 [colors.primary]
-foreground = "#c9c9c9"
+foreground = "#c9c3c9"
 background = "#191319"
 
 [colors.normal]
