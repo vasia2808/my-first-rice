@@ -159,12 +159,12 @@
             content: [
                 (kind: Property(Song(Title)), style: (fg: "red", modifiers: "Bold"),
                     default: (kind: Text("No Song"), style: (modifiers: "Bold"))),
-            ], align: Left, scroll_speed: 1,
+            ],
         )),
         "volume": Split(
             direction: Horizontal,
             panes: [
-                (size: "1", pane: Pane(Property(content: [(kind: Text(""))]))),
+                (size: "1", pane: Pane(Empty())),
                 (size: "100%", pane: Pane(Volume(kind: Slider(symbols: (start: None, filled: "─", thumb: "●", track: "─", end: None), filled_style: (fg: "red"), thumb_style: (fg: "red"), track_style: (fg: "#605760"))))),
                 (size: "4", pane: Pane(Property(content: [(kind: Property(Status(Volume)))], align: Right))),
                 (size: "2", pane: Pane(Property(content: [(kind: Text("%"))]))),
@@ -173,7 +173,7 @@
         "album": Pane(Property(
             content: [
                 (kind: Property(Song(Album)), default: (kind: Text("Unknown Album"))),
-            ], align: Left, scroll_speed: 1,
+            ],
         )),
         "states": Split(
             direction: Horizontal,
