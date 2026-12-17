@@ -17,3 +17,6 @@ vim.opt.fillchars = { eob = ' ' }
 
 vim.g.mapleader = ' '
 
+vim.cmd.aunmenu([[PopUp.How-to\ disable\ mouse]])
+vim.cmd.aunmenu([[PopUp.-2-]])
+
