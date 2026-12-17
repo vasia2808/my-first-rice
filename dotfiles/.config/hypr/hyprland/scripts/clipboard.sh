@@ -53,9 +53,9 @@ if [[ -n "$selected" ]]; then
     active_window=$(hyprctl -j activewindow | jq -r '.class')
 
     if [[ "$active_window" == "Alacritty" ]]; then
-        wtype -M ctrl -M shift -P v -p v -m shift -m ctrl
+        hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "V", window = "activewindow" })'
     else
-        wtype -M ctrl -P v -p v -m ctrl
+        hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL", key = "V", window = "activewindow" })'
     fi
 fi
 

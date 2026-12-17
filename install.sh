@@ -52,7 +52,6 @@ packages=(
     waybar
     wl-clip-persist
     wl-clipboard
-    wtype
     xdg-desktop-portal-hyprland
     zsh
 )
