@@ -33,6 +33,7 @@
         horizontal_align: Center,
     ),
     keybinds: (
+        clear: true,
         global: {
             "q":          Quit,
             "?":          ShowHelp,
@@ -58,12 +59,12 @@
             "gt":         NextTab,
             "<S-Tab>":    PreviousTab,
             "gT":         PreviousTab,
-            "1":          SwitchToTab("Queue"),
-            "2":          SwitchToTab("Directories"),
-            "3":          SwitchToTab("Artists"),
-            "4":          SwitchToTab("Albums"),
-            "5":          SwitchToTab("Playlists"),
-            "6":          SwitchToTab("Search"),
+            "1":          SwitchToTab(" Queue"),
+            "2":          SwitchToTab(" Directories"),
+            "3":          SwitchToTab(" Artists"),
+            "4":          SwitchToTab("󰀥 Albums"),
+            "5":          SwitchToTab("󰲸 Playlists"),
+            "6":          SwitchToTab(" Search"),
             "u":          Update,
             "U":          Rescan,
             "R":          AddRandom,
@@ -150,7 +151,7 @@
     ),
     tabs: [
         (
-            name: "Queue",
+            name: " Queue",
             pane: Split(
                 direction: Horizontal,
                 panes: [
@@ -166,23 +167,23 @@
             ),
         ),
         (
-            name: "Directories",
+            name: " Directories",
             pane: Pane(Directories),
         ),
         (
-            name: "Artists",
+            name: " Artists",
             pane: Pane(Artists),
         ),
         (
-            name: "Albums",
+            name: "󰀥 Albums",
             pane: Pane(Albums),
         ),
         (
-            name: "Playlists",
+            name: "󰲸 Playlists",
             pane: Pane(Playlists),
         ),
         (
-            name: "Search",
+            name: " Search",
             pane: Pane(Search),
         ),
     ],
