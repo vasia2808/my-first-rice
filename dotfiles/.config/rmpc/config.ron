@@ -60,7 +60,7 @@
             "<S-Tab>":    PreviousTab,
             "gT":         PreviousTab,
             "1":          SwitchToTab(" Queue"),
-            "2":          SwitchToTab(" Directories"),
+            "2":          SwitchToTab(" Directories"),
             "3":          SwitchToTab(" Artists"),
             "4":          SwitchToTab("󰀥 Albums"),
             "5":          SwitchToTab("󰲸 Playlists"),
@@ -167,7 +167,7 @@
             ),
         ),
         (
-            name: " Directories",
+            name: " Directories",
             pane: Pane(Directories),
         ),
         (
