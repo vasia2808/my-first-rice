@@ -2,6 +2,7 @@
 
 configuration {
     show-icons: false;
+    kb-custom-1: "Alt+Delete,MouseSecondary";
     
     dmenu {
         display-name: " ";

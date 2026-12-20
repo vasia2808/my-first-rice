@@ -43,21 +43,33 @@ echo -e "@import \"$ROFI_CONFIG\"\nwindow { x-offset: ${x}px; y-offset: ${y}px; 
 hyprctl eval 'hl.config({ input = { follow_mouse = 0 } })'
 hyprctl eval 'clipboardRule:set_enabled(true)'
 
-selected=$(cliphist list | rofi -dmenu \
-    -display-columns 2 \
-    -config "$TEMP_CONFIG")
+while true; do
+    selected=$(cliphist list | rofi -dmenu \
+        -display-columns 2 \
+        -config "$TEMP_CONFIG")
+    exit_code=$?
 
-if [[ -n "$selected" ]]; then
-    cliphist decode <<< "$selected" | wl-copy
+    case "$exit_code" in
+        0)
+            cliphist decode <<< "$selected" | wl-copy
+    
+            active_window=$(hyprctl -j activewindow | jq -r '.class')
+    
+            if [[ "$active_window" == "Alacritty" ]]; then
+                hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "V", window = "activewindow" })'
+            else
+                hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL", key = "V", window = "activewindow" })'
+            fi
+            ;;
+        10)
+            cliphist delete <<< "$selected"
+            ;;
+    esac
 
-    active_window=$(hyprctl -j activewindow | jq -r '.class')
-
-    if [[ "$active_window" == "Alacritty" ]]; then
-        hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "V", window = "activewindow" })'
-    else
-        hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL", key = "V", window = "activewindow" })'
+    if (( exit_code != 10 )); then
+        break
     fi
-fi
+done
 
 hyprctl eval 'clipboardRule:set_enabled(false)'
 hyprctl eval 'hl.config({ input = { follow_mouse = 1 } })'

@@ -146,6 +146,7 @@ configuration {
 	me-select-entry: "";
 	me-accept-entry: "MousePrimary";
 /*	me-accept-custom: "Control+MouseDPrimary";*/
+    kb-cancel: "Escape";
     wayland-layer: "top";
     case-smart: true;
 
