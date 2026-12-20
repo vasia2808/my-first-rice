@@ -2,6 +2,11 @@
 
 configuration {
     show-icons: false;
+    kb-custom-1: "Alt+Delete,MouseSecondary";
+    
+    dmenu {
+        display-name: " ";
+    }
 }
 
 window {
@@ -12,10 +17,6 @@ window {
 listview {
     lines: 10;
     require-input: false;
-}
-
-inputbar {
-    children: [ "entry" ];
 }
 
 entry {
