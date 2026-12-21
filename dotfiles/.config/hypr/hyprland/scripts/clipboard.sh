@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
-ROFI_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/clipboard.rasi"
-TEMP_CONFIG="${XDG_CACHE_HOME:-$HOME/.cache}/clipboard.rasi"
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/clipboard.rasi"
 
 read -r SCREEN_WIDTH SCREEN_HEIGHT < <(
     hyprctl -j monitors |
@@ -50,7 +49,7 @@ elif ((y > MAX_Y)); then
     y=$((cy - (BAR_HEIGHT + HEIGHT + CURSOR_MARGINS) + 1))
 fi
 
-echo -e "@import \"$ROFI_CONFIG\"\nwindow { x-offset: ${x}px; y-offset: ${y}px; }" > "$TEMP_CONFIG"
+offsets="window { x-offset: ${x}px; y-offset: ${y}px; }"
 
 hyprctl eval 'hl.config({ input = { follow_mouse = 0 } })'
 hyprctl eval 'clipboardRule:set_enabled(true)'
@@ -58,7 +57,8 @@ hyprctl eval 'clipboardRule:set_enabled(true)'
 while true; do
     selected=$(cliphist list | rofi -dmenu \
         -display-columns 2 \
-        -config "$TEMP_CONFIG")
+        -config "$CONFIG" \
+        -theme-str "$offsets")
     exit_code=$?
 
     case "$exit_code" in
