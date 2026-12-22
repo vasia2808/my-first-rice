@@ -14,5 +14,5 @@ case "$status" in
         ;;
 esac
 
-playerctl metadata --format "<span alpha='90%'><span foreground='#d1524d'>$icon</span> {{ trunc(title, 60) }}</span>"
+playerctl metadata --format "<span alpha='90%'><span foreground='#d1524d'>$icon</span> {{ trunc(title, 56) }}</span>"
 
