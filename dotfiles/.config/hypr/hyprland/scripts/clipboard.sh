@@ -66,12 +66,17 @@ while true; do
             cliphist decode <<< "$selected" | wl-copy
     
             active_window=$(hyprctl -j activewindow | jq -r '.class')
+            active_layout=$(hyprctl devices -j | jq -r '.keyboards[] | select(.main == true) | .active_layout_index')
+
+            hyprctl switchxkblayout current 0
     
             if [[ "$active_window" == "Alacritty" ]]; then
                 hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL + SHIFT", key = "V", window = "activewindow" })'
             else
                 hyprctl dispatch 'hl.dsp.send_shortcut({ mods = "CTRL", key = "V", window = "activewindow" })'
             fi
+
+            hyprctl switchxkblayout current $active_layout
             ;;
         10)
             cliphist delete <<< "$selected"
