@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+MAX_LENGTH=57
+
 status=$(playerctl status)
 
 case "$status" in
@@ -14,5 +16,11 @@ case "$status" in
         ;;
 esac
 
-playerctl metadata --format "<span alpha='90%'><span foreground='#d1524d'>$icon</span> {{ trunc(title, 56) }}</span>"
+title="$(playerctl metadata --format "{{ title }}")"
+
+if (( ${#title} > MAX_LENGTH )); then
+    title="${title:0:MAX_LENGTH-1}…"
+fi
+
+echo "<span alpha='90%'><span foreground='#d1524d'>$icon</span> $title</span>"
 
