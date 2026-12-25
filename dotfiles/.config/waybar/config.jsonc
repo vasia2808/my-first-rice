@@ -7,7 +7,7 @@
         "hyprland/workspaces"
     ],
     "modules-center": [
-        "mpris"
+        "custom/mpris"
     ],
     "modules-right": [
         "tray",
@@ -38,21 +38,24 @@
             "*": [1, 2, 3, 4, 5, 6]
         }
     },
-    "mpris": {
-        "format": "<span color='#d1524d'>{status_icon}</span> {title}",
-		"status-icons": {
-			"playing": "",
-			"paused": ""
+    "custom/mpris": {
+        "format": "<span color='#d1524d'>{icon}</span> {0}",
+		"format-icons": {
+			"Playing": "",
+			"Paused": "",
+            "Stopped": ""
 		},
+        "hide-empty-text": true,
+        "return-type": "json",
 		"max-length": 60,
+        "exec": "\"$XDG_CONFIG_HOME/waybar/scripts/mpris.sh\"",
+        "exec-on-event": false,
         "on-scroll-up": "playerctl -p playerctld next",
         "on-scroll-down": "playerctl -p playerctld previous",
         "on-click-forward": "playerctl -p playerctld next",
         "on-click-backward": "playerctl -p playerctld previous",
-        "on-click-middle": "",
+        "on-click": "playerctl play-pause",
         "on-click-right": "pkill rmpc || alacritty -e rmpc",
-        "tooltip-format": "{dynamic}",
-        "dynamic-order": ["artist", "album"],
         "cursor": "default"
     },
     "tray": {
@@ -65,8 +68,9 @@
         "format": "<span color='#d1524d'>󰌆</span> {}",
         "interval": 2,
         "return-type": "json",
-        "exec": "bash \"$XDG_CONFIG_HOME/waybar/scripts/warp_status.sh\"",
-        "on-click": "bash \"$XDG_CONFIG_HOME/waybar/scripts/warp_toggle.sh\"",
+        "exec": "\"$XDG_CONFIG_HOME/waybar/scripts/warp_status.sh\"",
+        "exec-on-event": false,
+        "on-click": "\"$XDG_CONFIG_HOME/waybar/scripts/warp_toggle.sh\"",
         "cursor": "default"
     },
     "wireplumber": {
@@ -75,9 +79,9 @@
         "scroll-step": 2,
         "on-click": "pkill pavucontrol || pavucontrol",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-        "on-click-right": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
-        "on-click-forward": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
-        "on-click-backward": "bash \"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" previous",
+        "on-click-right": "\"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
+        "on-click-forward": "\"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" next",
+        "on-click-backward": "\"$XDG_CONFIG_HOME/waybar/scripts/change_sink.sh\" previous",
         "cursor": "default"
 
     },
