@@ -11,12 +11,15 @@ case "$status" in
     "Paused")
         icon=""
         ;;
+    "Stopped")
+        icon=""
+        ;;
     *)
         exit 0
         ;;
 esac
 
-title="$(playerctl metadata --format "{{ title }}")"
+title="$(playerctl metadata --format "{{ markup_escape(title) }}")"
 
 if (( ${#title} > MAX_LENGTH )); then
     title="${title:0:MAX_LENGTH-1}…"
