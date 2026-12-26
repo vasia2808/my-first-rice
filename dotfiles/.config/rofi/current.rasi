@@ -34,7 +34,7 @@
 element {
     padding: 7px 8px;
     cursor:  pointer;
-    spacing: 7px ;
+    spacing: 9px ;
     border:  0;
     border-radius: 3px;
     cursor: default;
@@ -84,7 +84,7 @@ element-text {
 }
 element-icon {
     background-color: transparent;
-    size:             1.1000em ;
+    size:             1em ;
     cursor:           inherit;
     text-color:       inherit;
 }
@@ -145,7 +145,7 @@ button selected {
 inputbar {
     background-color: var(search-background);
     border-radius: 3px;
-    padding:    7px 7px;
+    padding:    7px;
     spacing:    0px ;
     text-color: var(normal-foreground);
     children:   [ "prompt","entry" ];
