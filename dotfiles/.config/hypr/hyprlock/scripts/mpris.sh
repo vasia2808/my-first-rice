@@ -21,6 +21,10 @@ esac
 
 title="$(playerctl metadata --format "{{ markup_escape(title) }}")"
 
+if [[ -z "$title" ]]; then
+    exit 0
+fi
+
 if (( ${#title} > MAX_LENGTH )); then
     title="${title:0:MAX_LENGTH-1}…"
 fi
