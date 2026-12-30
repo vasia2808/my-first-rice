@@ -32,7 +32,6 @@ packages=(
     noto-fonts
     noto-fonts-cjk
     noto-fonts-emoji
-    otf-font-awesome
     paru
     pavucontrol
     pipewire-jack

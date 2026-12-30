@@ -75,7 +75,7 @@
     },
     "wireplumber": {
         "format": "<span color='#d1524d'></span> {volume}%",
-        "format-muted": "<span color='#d1524d'></span> {volume}%",
+        "format-muted": "<span color='#d1524d'></span> {volume}%",
         "scroll-step": 2,
         "on-click": "pkill pavucontrol || pavucontrol",
         "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
