@@ -1,16 +1,15 @@
 source ~/.zsh/prompt/prompt.zsh
 source ~/.zsh/zsh-history-substring-search/zsh-history-substring-search.zsh
 
-(( $+functions[_hss_up_search_orig] )) ||
-  functions[_hss_up_search_orig]=$functions[_history-substring-search-up-search]
+(( $+functions[_hss_up_search_orig] )) || functions[_hss_up_search_orig]=$functions[_history-substring-search-up-search]
 
 _history-substring-search-up-search() {
-  _hss_up_search_orig
-  if (( $#_history_substring_search_matches &&
-        _history_substring_search_match_index > $#_history_substring_search_matches )); then
-    _history_substring_search_match_index=$#_history_substring_search_matches
-    _history-substring-search-found
-  fi
+    _hss_up_search_orig
+
+    if (( $#_history_substring_search_matches && _history_substring_search_match_index > $#_history_substring_search_matches )); then
+        _history_substring_search_match_index=$#_history_substring_search_matches
+        _history-substring-search-found
+    fi
 }
 
 bindkey '^[[A' history-substring-search-up
